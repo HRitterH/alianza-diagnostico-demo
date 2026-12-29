@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Demo Interactiva · Diagnóstico de Alianza Estratégica (50 Escalas) | Ritter</title>
+<title>Plataforma Privada · Diagnóstico de Alianza Estratégica (50 Escalas) | Ritter</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -18,14 +18,18 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Roboto', sans-serif;
-    background: linear-gradient(180deg, #162536 0%, #243B53 240px, #F6F8FA 240px, #F6F8FA 100%);
-    color: var(--text);
-    min-height: 100vh;
+    background: linear-gradient(180deg, #162536 0%, #243B53 250px, #F6F8FA 250px, #F6F8FA 100%);
+    color: var(--text); min-height: 100vh;
+  }
+  #watermark {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999; display: none;
+    overflow: hidden; opacity: 0.04; font-family: 'Lexend', sans-serif;
+    font-size: 20px; font-weight: 700; color: #243B53; transform: rotate(-22deg);
+    line-height: 120px; text-align: center;
   }
   .top-ribbon { height: 6px; background: linear-gradient(90deg, #8C6D46, #E5C9A1, #A68A64); }
-  .container { max-width: 1120px; margin: 0 auto; padding: 22px 18px 64px; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 22px 18px 64px; position: relative; z-index: 2; }
 
-  /* Header */
   .brand-header {
     display: flex; align-items: center; justify-content: space-between;
     gap: 16px; margin-bottom: 18px; color: #FFFFFF; flex-wrap: wrap;
@@ -33,44 +37,84 @@
   .brand-left { display: flex; align-items: center; gap: 14px; }
   .brand-title { font-family: 'Lexend', sans-serif; font-size: 20px; font-weight: 700; }
   .brand-sub { font-family: 'Nunito', sans-serif; font-size: 13px; color: #E5C9A1; font-weight: 600; }
-  .demo-pill {
-    background: rgba(166,138,100,0.22); border: 1.5px solid #E5C9A1; color: #F4EFEA;
+  .lock-pill {
+    background: rgba(12,22,34,0.65); border: 1.5px solid #E5C9A1; color: #F4EFEA;
     padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    font-family: 'Lexend', sans-serif;
+    font-family: 'Lexend', sans-serif; display: flex; align-items: center; gap: 10px;
+  }
+  .logout-link {
+    background: rgba(255,255,255,0.16); color: #FFFFFF; border: none; border-radius: 6px;
+    padding: 3px 9px; font-size: 11px; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700;
   }
 
-  /* Control Bar (Mode Tabs + Scenario Switcher) */
+  .card {
+    background: #FFFFFF; border-radius: 16px; border: 1px solid var(--border);
+    box-shadow: 0 12px 34px rgba(15,23,42,0.09); overflow: hidden; margin-bottom: 18px;
+  }
+
+  /* Login Gate */
+  .gate-wrap { max-width: 720px; margin: 12px auto 0; }
+  .gate-hero {
+    background: linear-gradient(135deg, #243B53, #3B5875); color: #FFFFFF;
+    padding: 30px 32px; border-bottom: 4px solid #A68A64;
+  }
+  .gate-hero h1 { font-family: 'Lexend', sans-serif; font-size: 23px; margin-bottom: 8px; }
+  .gate-hero p { font-size: 14px; color: #E6EEF5; line-height: 1.5; }
+  .gate-body { padding: 28px 32px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-family: 'Nunito', sans-serif; font-size: 13.5px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 14.5px; font-family: 'Roboto', sans-serif; color: var(--text);
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--ochre); }
+  .quick-access {
+    margin-top: 20px; padding: 16px 18px; background: var(--warm);
+    border-left: 4px solid var(--ochre); border-radius: 10px;
+  }
+  .quick-access h4 { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--dark); margin-bottom: 8px; }
+  .quick-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--dark); color: #FFFFFF; border: none; border-radius: 10px;
+    padding: 11px 20px; font-family: 'Lexend', sans-serif; font-size: 13.5px;
+    font-weight: 600; cursor: pointer; transition: all 0.18s;
+  }
+  .btn:hover { background: var(--cover); transform: translateY(-1px); }
+  .btn-ochre { background: var(--ochre); }
+  .btn-ochre:hover { background: var(--bronze); }
+  .btn-outline { background: #FFFFFF; color: var(--dark); border: 1.5px solid var(--dark); }
+  .btn-outline:hover { background: var(--soft); }
+
+  .alert { padding: 11px 15px; border-radius: 9px; font-size: 13px; margin-top: 12px; display: none; }
+  .alert-err { background: var(--red-bg); border-left: 4px solid var(--red); color: var(--red); }
+
+  /* Control Bar */
   .control-bar {
     background: #FFFFFF; border-radius: 14px; border: 1px solid var(--border);
-    padding: 14px 18px; margin-bottom: 18px;
-    box-shadow: 0 10px 28px rgba(15,23,42,0.10);
+    padding: 14px 18px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(15,23,42,0.08);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   }
   .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
   .tab-btn {
     padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--border);
     background: var(--pearl); color: var(--dark); font-family: 'Lexend', sans-serif;
-    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .tab-btn.active { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
   .scenario-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sc-label { font-size: 12px; font-weight: 700; color: var(--sec); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sc-label { font-size: 11.5px; font-weight: 700; color: var(--sec); text-transform: uppercase; }
   .sc-btn {
-    padding: 7px 12px; border-radius: 8px; border: 1.5px solid var(--border);
-    background: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer;
-    font-family: 'Nunito', sans-serif; transition: all 0.16s;
+    padding: 7px 11px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif;
   }
   .sc-btn.sc-green { color: var(--green); border-color: #86EFAC; background: var(--green-bg); }
   .sc-btn.sc-amber { color: var(--amber); border-color: #FCD34D; background: var(--amber-bg); }
   .sc-btn.sc-red { color: var(--red); border-color: #FCA5A5; background: var(--red-bg); }
-  .sc-btn.active-sc { box-shadow: 0 0 0 2.5px var(--dark); transform: translateY(-1px); }
+  .sc-btn.active-sc { box-shadow: 0 0 0 2.5px var(--dark); }
 
-  .card {
-    background: #FFFFFF; border-radius: 16px; border: 1px solid var(--border);
-    box-shadow: 0 12px 34px rgba(15,23,42,0.08); overflow: hidden; margin-bottom: 18px;
-  }
-
-  /* Dashboard Analytics Grid */
+  /* Dashboard */
   .verdict-banner {
     padding: 22px 26px; display: flex; justify-content: space-between;
     align-items: center; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
@@ -79,7 +123,7 @@
   .verdict-banner.v-amber { background: linear-gradient(135deg, #78350F, #B45309); color: #FFFFFF; }
   .verdict-banner.v-red { background: linear-gradient(135deg, #7F1D1D, #B91C1C); color: #FFFFFF; }
   .v-kicker { font-family: 'Lexend', sans-serif; font-size: 11px; letter-spacing: 1.4px; opacity: 0.85; text-transform: uppercase; }
-  .v-title { font-family: 'Lexend', sans-serif; font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .v-title { font-family: 'Lexend', sans-serif; font-size: 21px; font-weight: 800; margin-top: 4px; }
   .v-sub { font-size: 13.5px; opacity: 0.92; margin-top: 4px; max-width: 680px; }
   .score-circle {
     background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.55);
@@ -88,51 +132,27 @@
   .score-big { font-family: 'Lexend', sans-serif; font-size: 38px; font-weight: 800; line-height: 1; }
   .score-lbl { font-size: 11.5px; font-weight: 600; opacity: 0.9; margin-top: 4px; }
 
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px 22px;
-    background: var(--pearl); border-bottom: 1px solid var(--border);
-  }
-  .kpi-box {
-    background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--ochre);
-    border-radius: 12px; padding: 14px 16px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px 22px; background: var(--pearl); border-bottom: 1px solid var(--border); }
+  .kpi-box { background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--ochre); border-radius: 12px; padding: 14px 16px; }
   .kpi-box.blue { border-left-color: var(--dark); }
   .kpi-k { font-size: 11.5px; font-weight: 700; color: var(--sec); text-transform: uppercase; }
   .kpi-v { font-family: 'Lexend', sans-serif; font-size: 28px; font-weight: 800; color: var(--dark); margin: 4px 0; }
   .kpi-d { font-size: 12px; color: var(--text); line-height: 1.35; }
 
-  .charts-grid {
-    display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; padding: 20px 22px;
-  }
-  .panel {
-    background: var(--pearl); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-  }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; padding: 20px 22px; }
+  .panel { background: var(--pearl); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
   .panel h3 { font-family: 'Lexend', sans-serif; font-size: 15px; color: var(--dark); margin-bottom: 12px; }
-
   .bar-row { margin-bottom: 13px; }
   .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--dark); }
   .bar-track { height: 14px; background: #E2E8F0; border-radius: 999px; position: relative; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
-  .bar-target {
-    position: absolute; top: 0; bottom: 0; width: 3px; background: #0F172A; z-index: 3;
-  }
-  .bar-note { font-size: 11.5px; color: var(--sec); margin-top: 3px; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .bar-target { position: absolute; top: 0; bottom: 0; width: 3px; background: #0F172A; z-index: 3; }
 
-  /* Psychometric 3-column insight cards */
-  .insights-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 22px 22px;
-  }
-  .ins-card {
-    background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
-  }
-  .ins-card h4 {
-    font-family: 'Lexend', sans-serif; font-size: 13.5px; color: var(--dark);
-    border-bottom: 2px solid var(--ochre); padding-bottom: 6px; margin-bottom: 10px;
-  }
+  .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 22px 22px; }
+  .ins-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .ins-card h4 { font-family: 'Lexend', sans-serif; font-size: 13.5px; color: var(--dark); border-bottom: 2px solid var(--ochre); padding-bottom: 6px; margin-bottom: 10px; }
   .ins-item { font-size: 12.5px; line-height: 1.45; margin-bottom: 8px; color: var(--text); }
-  .badge {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-  }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
   .b-green { background: var(--green-bg); color: var(--green); border: 1px solid #86EFAC; }
   .b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #FCD34D; }
   .b-red { background: var(--red-bg); color: var(--red); border: 1px solid #FCA5A5; }
@@ -142,7 +162,7 @@
   .flags-table th { background: var(--soft); color: var(--dark); font-family: 'Lexend', sans-serif; padding: 9px 10px; text-align: left; border-bottom: 2px solid var(--ochre); }
   .flags-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 
-  /* Survey View Styles */
+  /* Survey */
   .stepper { display: flex; gap: 6px; padding: 14px 20px; background: var(--pearl); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
   .step-pill {
     flex: 1; min-width: 110px; text-align: center; padding: 8px; border-radius: 8px;
@@ -151,65 +171,36 @@
   }
   .step-pill.active { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
   .step-pill.done { background: var(--warm); color: var(--bronze); border-color: var(--ochre); }
-
-  .sec-header {
-    background: linear-gradient(135deg, #243B53, #334E68); color: #FFFFFF;
-    padding: 20px 24px; border-bottom: 3px solid var(--ochre);
-  }
+  .sec-header { background: linear-gradient(135deg, #243B53, #334E68); color: #FFFFFF; padding: 20px 24px; border-bottom: 3px solid var(--ochre); }
   .sec-header h2 { font-family: 'Lexend', sans-serif; font-size: 18px; margin-bottom: 4px; }
   .sec-header p { font-size: 13px; color: #E6EEF5; }
   .q-list { padding: 18px 22px; }
-  .q-item {
-    padding: 16px; border: 1px solid var(--border); border-left: 4px solid var(--ochre);
-    border-radius: 12px; margin-bottom: 12px; background: #FFFFFF;
-  }
+  .q-item { padding: 16px; border: 1px solid var(--border); border-left: 4px solid var(--ochre); border-radius: 12px; margin-bottom: 12px; background: #FFFFFF; }
   .q-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; }
-  .q-num {
-    background: var(--soft); color: var(--dark); font-family: 'Lexend', sans-serif;
-    font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 6px;
-  }
-  .q-dim-tag {
-    background: var(--warm); color: var(--bronze); font-size: 11px; font-weight: 700;
-    padding: 3px 8px; border-radius: 6px; margin-left: auto;
-  }
+  .q-num { background: var(--soft); color: var(--dark); font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 6px; }
+  .q-dim-tag { background: var(--warm); color: var(--bronze); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-left: auto; }
   .q-text { font-size: 14px; line-height: 1.45; color: var(--text); font-weight: 500; width: 100%; margin-top: 4px; }
   .scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .scale-btn {
-    border: 1.5px solid var(--border); background: var(--pearl); border-radius: 10px;
-    padding: 9px 6px; text-align: center; cursor: pointer; transition: all 0.15s;
-  }
+  .scale-btn { border: 1.5px solid var(--border); background: var(--pearl); border-radius: 10px; padding: 9px 6px; text-align: center; cursor: pointer; }
   .scale-btn:hover { border-color: var(--ochre); background: var(--warm); }
   .scale-btn.selected { background: var(--dark); border-color: var(--dark); color: #FFFFFF; }
   .scale-num { font-family: 'Lexend', sans-serif; font-size: 17px; font-weight: 700; }
   .scale-lbl { font-size: 10.5px; opacity: 0.85; }
   .scale-anchors { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--sec); gap: 8px; }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; background: var(--pearl); border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px; background: var(--dark);
-    color: #FFFFFF; border: none; border-radius: 9px; padding: 10px 18px;
-    font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .btn:hover { background: var(--cover); }
-  .btn-ochre { background: var(--ochre); }
-  .btn-ochre:hover { background: var(--bronze); }
+  #doneGuestScreen { display: none; text-align: center; padding: 48px 32px; max-width: 720px; margin: 20px auto; }
+  #doneGuestScreen h2 { font-family: 'Lexend', sans-serif; color: var(--dark); font-size: 24px; margin: 16px 0 10px; }
+  #doneGuestScreen p { font-size: 15px; color: var(--text); max-width: 580px; margin: 0 auto 16px; line-height: 1.55; }
 
-  .nav-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 22px; background: var(--pearl); border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
-  }
-
-  @media (max-width: 860px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .charts-grid, .insights-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 540px) {
-    .scale-lbl { display: none; }
-    .kpi-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .charts-grid, .insights-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 540px) { .scale-lbl { display: none; } .kpi-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="top-ribbon"></div>
+<div id="watermark"></div>
+
 <div class="container">
   <div class="brand-header">
     <div class="brand-left">
@@ -231,172 +222,246 @@
   </g>
 </svg>
       <div>
-        <div class="brand-title">RITTER · DIAGNÓSTICO DE ALIANZA ESTRATÉGICA</div>
-        <div class="brand-sub">Demo Interactiva Prellenada (50 Escalas 1–5 · Perfil de Personalidad, Capacidades, Habilidades y Brecha IA)</div>
+        <div class="brand-title">RITTER · ALIANZA ESTRATÉGICA</div>
+        <div class="brand-sub">Plataforma Privada de Alineación (50 Escalas 1–5 · Personalidad, Capacidades, Habilidades e IA)</div>
       </div>
     </div>
-    <div class="demo-pill">🧪 MODO DEMO INTERACTIVO · SIN DATOS SENSIBLES</div>
+    <div class="lock-pill" id="lockPill">🔒 ACCESO RESTRINGIDO NOMINAL</div>
   </div>
 
-  <!-- BARRA DE CONTROL -->
-  <div class="control-bar">
-    <div class="mode-tabs">
-      <button class="tab-btn active" id="tabDash" onclick="switchView('dash')">📊 1. Dashboard Estadísticas y Perfil (Solo Helmut)</button>
-      <button class="tab-btn" id="tabSurvey" onclick="switchView('survey')">📝 2. Encuesta Interactiva (50 Escalas 1–5)</button>
+  <!-- 1. PORTAL DE ACCESO NOMINAL (PRIMERA PANTALLA) -->
+  <div class="card gate-wrap" id="loginGate">
+    <div class="gate-hero">
+      <h1>Acceso Restringido · Invitación Nominal</h1>
+      <p>Esta plataforma valida correo y clave personal antes de habilitar el cuestionario. Pruébala en ambos roles para comprobar exactamente qué ve el invitado y qué estadísticas privadas recibes tú.</p>
     </div>
-    <div class="scenario-bar">
-      <span class="sc-label">Simular Perfil:</span>
-      <button class="sc-btn sc-green active-sc" id="scOptimo" onclick="loadScenario('optimo')">🟢 A · Socio Óptimo</button>
-      <button class="sc-btn sc-amber" id="scEgo" onclick="loadScenario('ego')">🟡 B · Ego Alto / Brecha Baja</button>
-      <button class="sc-btn sc-red" id="scRival" onclick="loadScenario('rival')">🔴 C · Alerta Rivalidad IA</button>
+    <div class="gate-body">
+      <div class="field">
+        <label for="emailIn">Correo autorizado</label>
+        <input type="email" id="emailIn" placeholder="Ingresa correo autorizado" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="codeIn">Clave personal de acceso</label>
+        <input type="password" id="codeIn" placeholder="Ingresa clave personal" autocomplete="off">
+      </div>
+      <button class="btn" onclick="doLogin()">Verificar Acceso e Ingresar →</button>
+      <div class="alert alert-err" id="loginErr"></div>
+
+      <div class="quick-access">
+        <h4>🧪 Accesos Rápidos de Prueba (Demo Interactiva Prellenada)</h4>
+        <div style="font-size:12.5px; color:var(--text); line-height:1.45;">
+          • <strong>Rol Administrador (Helmut):</strong> <code>helmut@demo.cl</code> / Clave: <code>ADMIN-2027</code> — Ve encuesta + <strong>Dashboard Privado de Estadísticas, Radar y Veredicto</strong>.<br>
+          • <strong>Rol Invitado (Experiencia Socio):</strong> <code>invitado@demo.cl</code> / Clave: <code>DEMO-2027</code> — Ve <strong>solo las 50 escalas</strong> y al enviar recibe pantalla sellada (sin ver puntajes).
+        </div>
+        <div class="quick-btns">
+          <button class="btn" style="padding:9px 14px; font-size:12.5px;" onclick="quickLogin('helmut@demo.cl','ADMIN-2027')">Entrar como Helmut (Admin + Estadísticas)</button>
+          <button class="btn btn-ochre" style="padding:9px 14px; font-size:12.5px;" onclick="quickLogin('invitado@demo.cl','DEMO-2027')">Entrar como Invitado (Vista Socio)</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- VISTA 1: DASHBOARD DE ESTADÍSTICAS Y PERFILADO PSICOMÉTRICO -->
-  <div id="viewDash">
-    <div class="card">
-      <div class="verdict-banner v-green" id="verdictBanner">
-        <div>
-          <div class="v-kicker">VEREDICTO AUTOMÁTICO · SINCRONIZACIÓN SIMULADA GOOGLE SHEETS</div>
-          <div class="v-title" id="verdictTitle">VERDE · SOCIO ESTRATÉGICO ÓPTIMO (LIDERAZGO HELMUT VALIDADO)</div>
-          <div class="v-sub" id="verdictSub"></div>
-        </div>
-        <div class="score-circle">
-          <div class="score-big" id="globalScoreVal">0</div>
-          <div class="score-lbl">SCORE GLOBAL / 100</div>
-        </div>
+  <!-- 2. APLICACIÓN AUTENTICADA -->
+  <div id="mainApp" style="display:none;">
+    <div class="control-bar" id="adminControls">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabDash" onclick="switchView('dash')">📊 1. Dashboard Estadísticas y Perfil (Solo Helmut)</button>
+        <button class="tab-btn" id="tabSurvey" onclick="switchView('survey')">📝 2. Encuesta Interactiva (50 Escalas 1–5)</button>
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-box blue">
-          <div class="kpi-k">Brecha Liderazgo (PMO + IA)</div>
-          <div class="kpi-v" id="kpiBrecha">0%</div>
-          <div class="kpi-d" id="kpiBrechaDesc">Espacio real para tu liderazgo ejecutivo y digital.</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-k">Liderazgo IA para Helmut</div>
-          <div class="kpi-v" id="kpiIa">0%</div>
-          <div class="kpi-d" id="kpiIaDesc">Mide si su IA es conceptual y te cede la vertical.</div>
-        </div>
-        <div class="kpi-box blue">
-          <div class="kpi-k">Personalidad y Lealtad</div>
-          <div class="kpi-v" id="kpiPers">0%</div>
-          <div class="kpi-d" id="kpiPersDesc">Colaboración en conflictos + integridad IP/no-elusión.</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-k">Tracción Minería + BESS</div>
-          <div class="kpi-v" id="kpiTracc">0%</div>
-          <div class="kpi-d" id="kpiTraccDesc">Aporte técnico minero + convicción comercial BESS.</div>
-        </div>
+      <div class="scenario-bar">
+        <span class="sc-label">Simular Perfil:</span>
+        <button class="sc-btn sc-green active-sc" id="scOptimo" onclick="loadScenario('optimo')">🟢 A · Socio Óptimo</button>
+        <button class="sc-btn sc-amber" id="scEgo" onclick="loadScenario('ego')">🟡 B · Ego Alto</button>
+        <button class="sc-btn sc-red" id="scRival" onclick="loadScenario('rival')">🔴 C · Rivalidad IA</button>
       </div>
+    </div>
 
-      <div class="charts-grid">
-        <div class="panel">
-          <h3>Radar de 6 Dimensiones (Perfil vs. Meta Ideal)</h3>
-          <div id="radarWrap" style="display:flex; justify-content:center; align-items:center;"></div>
-          <div style="display:flex; justify-content:center; gap:18px; margin-top:8px; font-size:12px; font-weight:700;">
-            <span style="color:#243B53;">■ Perfil Evaluado (%)</span>
-            <span style="color:#A68A64;">┄ Meta Ideal (%)</span>
+    <!-- DASHBOARD PRIVADO (SOLO ADMIN) -->
+    <div id="viewDash" style="display:none;">
+      <div class="card">
+        <div class="verdict-banner v-green" id="verdictBanner">
+          <div>
+            <div class="v-kicker">VEREDICTO AUTOMÁTICO · ANÁLISIS EN VIVO (SYNC GOOGLE SHEETS)</div>
+            <div class="v-title" id="verdictTitle"></div>
+            <div class="v-sub" id="verdictSub"></div>
+          </div>
+          <div class="score-circle">
+            <div class="score-big" id="globalScoreVal">0</div>
+            <div class="score-lbl">SCORE GLOBAL / 100</div>
           </div>
         </div>
 
-        <div class="panel">
-          <h3>Comparativo Detallado por Dimensión (Línea negra = Meta Ideal)</h3>
-          <div id="barsWrap"></div>
+        <div class="kpi-grid">
+          <div class="kpi-box blue"><div class="kpi-k">Brecha Liderazgo (PMO + IA)</div><div class="kpi-v" id="kpiBrecha">0%</div><div class="kpi-d" id="kpiBrechaDesc"></div></div>
+          <div class="kpi-box"><div class="kpi-k">Liderazgo IA para Helmut</div><div class="kpi-v" id="kpiIa">0%</div><div class="kpi-d" id="kpiIaDesc"></div></div>
+          <div class="kpi-box blue"><div class="kpi-k">Personalidad y Lealtad</div><div class="kpi-v" id="kpiPers">0%</div><div class="kpi-d" id="kpiPersDesc"></div></div>
+          <div class="kpi-box"><div class="kpi-k">Tracción Minería + BESS</div><div class="kpi-v" id="kpiTracc">0%</div><div class="kpi-d" id="kpiTraccDesc"></div></div>
         </div>
-      </div>
 
-      <div class="insights-grid">
-        <div class="ins-card">
-          <h4>🧠 Tendencias de Personalidad</h4>
-          <div id="insPersonalidad"></div>
-        </div>
-        <div class="ins-card">
-          <h4>⚙️ Capacidades y Brecha de Liderazgo / IA</h4>
-          <div id="insCapacidades"></div>
-        </div>
-        <div class="ins-card">
-          <h4>🎯 Habilidades y Recomendación Societaria</h4>
-          <div id="insHabilidades"></div>
-        </div>
-      </div>
-
-      <div class="flags-box">
-        <div class="panel" style="background:#FFFFFF;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <h3 style="margin:0;">🚩 Detector Automático de Puntos Críticos (Preguntas con Riesgo o Discrepancia)</h3>
-            <button class="btn btn-ochre" onclick="exportCsv()">⬇ Descargar CSV (Formato Exacto Google Sheets)</button>
+        <div class="charts-grid">
+          <div class="panel">
+            <h3>Radar de 6 Dimensiones (Perfil Evaluado vs. Meta Ideal)</h3>
+            <div id="radarWrap" style="display:flex; justify-content:center;"></div>
+            <div style="display:flex; justify-content:center; gap:18px; margin-top:8px; font-size:12px; font-weight:700;">
+              <span style="color:#243B53;">■ Perfil Evaluado (%)</span>
+              <span style="color:#A68A64;">┄ Meta Ideal (%)</span>
+            </div>
           </div>
-          <table class="flags-table">
-            <thead>
-              <tr>
-                <th style="width:70px;">Ítem</th>
-                <th style="width:170px;">Rasgo / Dimensión</th>
-                <th style="width:95px;">Puntaje</th>
-                <th style="width:110px;">Estado</th>
-                <th>Lectura Estratégica para la Reunión Martes 05/01</th>
-              </tr>
-            </thead>
-            <tbody id="flagsBody"></tbody>
-          </table>
+          <div class="panel">
+            <h3>Comparativo por Dimensión (Línea negra = Meta Ideal)</h3>
+            <div id="barsWrap"></div>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="ins-card"><h4>🧠 Tendencias de Personalidad</h4><div id="insPersonalidad"></div></div>
+          <div class="ins-card"><h4>⚙️ Capacidades y Brecha IA</h4><div id="insCapacidades"></div></div>
+          <div class="ins-card"><h4>🎯 Habilidades y Decisión</h4><div id="insHabilidades"></div></div>
+        </div>
+
+        <div class="flags-box">
+          <div class="panel" style="background:#FFFFFF;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <h3 style="margin:0;">🚩 Detector Automático de Puntos Críticos</h3>
+              <button class="btn btn-ochre" onclick="exportCsv()">⬇ Exportar CSV (Formato Google Sheets)</button>
+            </div>
+            <table class="flags-table">
+              <thead><tr><th style="width:65px;">Ítem</th><th style="width:170px;">Rasgo</th><th style="width:95px;">Puntaje</th><th style="width:110px;">Estado</th><th>Lectura Estratégica</th></tr></thead>
+              <tbody id="flagsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flags-box">
+          <div class="panel">
+            <h3>💬 Comentarios Cualitativos Registrados</h3>
+            <div id="qualComments" style="font-size:13px; line-height:1.55;"></div>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="flags-box">
-        <div class="panel">
-          <h3>💬 Comentarios Cualitativos Simulados (Sincronizados a Google Sheets)</h3>
-          <div id="qualComments" style="font-size:13px; line-height:1.55;"></div>
+    <!-- ENCUESTA INTERACTIVA 50 ESCALAS -->
+    <div id="viewSurvey" style="display:none;">
+      <div class="card">
+        <div class="stepper" id="stepper"></div>
+        <div class="sec-header">
+          <h2 id="secTitle"></h2>
+          <p id="secSub"></p>
+        </div>
+        <div style="background:var(--warm); padding:12px 22px; border-bottom:1px solid var(--border); font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span id="surveyHint"></span>
+          <a href="https://drive.google.com/file/d/1kqDTjcAO_LmTgSBiA2-1t5S3APTzeVmu/view?usp=drivesdk" target="_blank" class="btn btn-ochre" style="padding:7px 14px; font-size:12px; text-decoration:none;">🎥 Ver Video Corporativo de Alianza</a>
+        </div>
+        <div class="q-list" id="qList"></div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" id="btnPrev" onclick="moveStep(-1)">← Sección Anterior</button>
+          <span id="secInd" style="font-size:13px; font-weight:700; color:var(--sec);"></span>
+          <button class="btn" id="btnNext" onclick="moveStep(1)">Siguiente Sección →</button>
+          <button class="btn btn-ochre" id="btnGuestSubmit" style="display:none;" onclick="submitGuest()">Enviar Respuestas Confidenciales ✓</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- VISTA 2: ENCUESTA INTERACTIVA DE 50 ESCALAS 1-5 -->
-  <div id="viewSurvey" style="display:none;">
-    <div class="card">
-      <div class="stepper" id="stepper"></div>
-      <div class="sec-header">
-        <h2 id="secTitle"></h2>
-        <p id="secSub"></p>
-      </div>
-      <div style="background:var(--warm); padding:12px 22px; border-bottom:1px solid var(--border); font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span>💡 <strong>Prueba en vivo:</strong> Haz clic en cualquier escala <code>1–5</code> abajo y vuelve al Dashboard para ver cómo cambian el radar, las tendencias y el veredicto al instante.</span>
-        <button class="btn btn-ochre" style="padding:7px 14px; font-size:12px;" onclick="switchView('dash')">Ver Impacto en Dashboard →</button>
-      </div>
-      <div class="q-list" id="qList"></div>
-      <div class="nav-bar">
-        <button class="btn" id="btnPrev" onclick="moveStep(-1)">← Sección Anterior</button>
-        <span id="secInd" style="font-size:13px; font-weight:700; color:var(--sec);"></span>
-        <button class="btn" id="btnNext" onclick="moveStep(1)">Siguiente Sección →</button>
-      </div>
-    </div>
+  <!-- 3. PANTALLA SELLADA PARA INVITADO (SIN REVELAR SCORING) -->
+  <div class="card" id="doneGuestScreen">
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="44" height="48">
+  <defs>
+    <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F0D7B0"/><stop offset="100%" stop-color="#A68A64"/></linearGradient>
+    <linearGradient id="gShield" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#243B53"/><stop offset="100%" stop-color="#152435"/></linearGradient>
+    <linearGradient id="gSlate" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4A6D8E"/><stop offset="100%" stop-color="#2D4863"/></linearGradient>
+  </defs>
+  <g transform="translate(4,4)">
+    <path d="M 10 6 H 402 V 234 C 402 340, 310 410, 206 446 C 102 410, 10 340, 10 234 Z" fill="url(#gShield)" stroke="#C8A878" stroke-width="8"/>
+    <path d="M 156 54 L 80 108 L 66 168 L 138 116 Z" fill="url(#gGold)"/>
+    <path d="M 136 130 L 62 184 L 54 244 L 124 192 Z" fill="#B5966B"/>
+    <path d="M 120 206 L 52 258 L 68 308 L 124 266 Z" fill="#8C6D46"/>
+    <path d="M 162 64 L 124 266 L 142 360 L 206 388 L 188 244 L 214 140 Z" fill="url(#gSlate)"/>
+    <path d="M 178 48 L 238 36 L 236 78 L 350 144 L 322 200 L 242 174 C 210 190, 208 228, 234 266 L 308 344 C 278 366, 242 382, 206 394 L 172 268 C 158 196, 182 132, 236 106 L 178 74 Z" fill="#F6F8FA"/>
+    <polygon points="252,106 306,134 292,148 244,120" fill="#162536"/>
+    <polygon points="258,113 274,121 268,127 254,119" fill="#ECCFA5"/>
+  </g>
+</svg></div>
+    <h2>Respuestas Registradas Confidencialmente</h2>
+    <p>Tus 50 respuestas en escala graduada fueron sincronizadas de forma privada. Este acceso nominal ha quedado sellado por seguridad y revisaremos los puntos de convergencia en nuestra próxima reunión del <strong>martes 5 de enero a las 16:00 hrs</strong>.</p>
+    <p style="font-size:13px; color:var(--sec);">(Nota Demo: El invitado NUNCA ve puntajes ni análisis. Ahora puedes entrar como <strong>Helmut Admin</strong> para ver las estadísticas calculadas con las respuestas que acabas de enviar).</p>
+    <button class="btn" style="margin-top:12px;" onclick="quickLogin('helmut@demo.cl','ADMIN-2027')">Ver Resultados en Dashboard Privado de Helmut →</button>
   </div>
 </div>
 
 <script>
 const SECCIONES = [{"id": "S1", "titulo": "1. Origen del Vínculo y Visión de la Alianza", "subtitulo": "Contexto inicial, motivación y horizonte de colaboración 2027"}, {"id": "S2", "titulo": "2. Evaluación del Video Corporativo de Alianza", "subtitulo": "Reacción específica a los pilares presentados en el video del 29/12/2026"}, {"id": "S3", "titulo": "3. Escenario Chile: Capacidad Instalada, BESS y Minería", "subtitulo": "Lectura de mercado, oportunidades comerciales y prioridad sectorial"}, {"id": "S4", "titulo": "4. Perfil Técnico, Gestión de Proyectos y División de Roles", "subtitulo": "Dónde generas más valor y cómo visualizas la dirección ejecutiva"}, {"id": "S5", "titulo": "5. Inteligencia Artificial Aplicada, Datos y Liderazgo Digital", "subtitulo": "Nivel real de operación en IA/BI y gobernanza tecnológica de la alianza"}, {"id": "S6", "titulo": "6. Escenarios de Conflicto, Presión y Toma de Decisiones", "subtitulo": "Criterio práctico frente a dilemas reales entre socios y clientes"}];
 const PREGUNTAS = [{"id": "P01", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Interés inicial en perfil Energía/PMO", "texto": "Al encontrar mi perfil o contacto inicial, ¿qué tan determinante fue mi experiencia en proyectos de Energía/EPC y PMO (más allá de la cercanía en Concepción) para motivar esta conversación?", "e1": "1 · Poco determinante", "e3": "3 · Relevancia media", "e5": "5 · Factor decisivo"}, {"id": "P02", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Claridad de propósito de contacto", "texto": "¿Qué grado de claridad tenías desde el inicio respecto de explorar una alianza estratégica formal (y no solo un intercambio informativo de red)?", "e1": "1 · Solo exploración casual", "e3": "3 · Interés abierto", "e5": "5 · Intención clara de alianza"}, {"id": "P03", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Prioridad de asociarse en 2027", "texto": "Para tu planificación 2027 en tu práctica independiente, ¿qué nivel de prioridad tiene construir una alianza estable con un socio estratégico frente a seguir operando individualmente?", "e1": "1 · Prioridad muy baja", "e3": "3 · Prioridad intermedia", "e5": "5 · Prioridad estratégica alta"}, {"id": "P04", "sec": "S1", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Necesidad de brazo ejecutor complementario", "texto": "¿En qué medida percibes que hoy necesitas un socio con capacidad de ejecución continua (PMO/gestión/negocio) para escalar sin contratar estructura fija?", "e1": "1 · No lo necesito hoy", "e3": "3 · Útil puntualmente", "e5": "5 · Necesidad clave para crecer"}, {"id": "P05", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Disponibilidad semanal real", "texto": "¿Qué nivel de disponibilidad semanal efectiva tienes durante Q1 2027 para avanzar en esta alianza (1 = <2 h/sem · 3 = 4–6 h/sem · 5 = >8 h/sem)?", "e1": "1 · Menos de 2 h/sem", "e3": "3 · Entre 4 y 6 h/sem", "e5": "5 · Más de 8 h/sem"}, {"id": "P06", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Compromiso cadencia martes 16:00", "texto": "¿Qué tan viable y comprometida ves la cadencia de reuniones semanales fijas los martes a las 16:00 hrs a partir de enero 2027?", "e1": "1 · Difícil de sostener", "e3": "3 · Viable con ajustes", "e5": "5 · Totalmente viable y fija"}, {"id": "P07", "sec": "S1", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Apertura a vínculo presencial", "texto": "¿Cuánto valor le asignas a complementar el trabajo remoto con encuentros presenciales breves en Concepción (Concepción (encuentro presencial)) para fortalecer confianza?", "e1": "1 · Prefiero 100% remoto", "e3": "3 · Ocasional", "e5": "5 · Muy valioso para confiar"}, {"id": "P08", "sec": "S1", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Horizonte temporal de alianza", "texto": "¿Con qué horizonte temporal proyectas esta colaboración si los primeros pilotos resultan exitosos (1 = encargo puntual · 3 = alianza anual · 5 = sociedad estable >3 años)?", "e1": "1 · Solo encargo puntual", "e3": "3 · Alianza 1 año", "e5": "5 · Proyección >3 años"}, {"id": "P09", "sec": "S2", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Identificación con el video corporativo", "texto": "Respecto del video corporativo revisado hoy ('Minería + Gestión de Proyectos'), ¿qué grado de alineación sentiste con la visión estratégica planteada?", "e1": "1 · Baja alineación", "e3": "3 · Alineación parcial", "e5": "5 · Alineación total"}, {"id": "P10", "sec": "S2", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Validación Modelo Fraccional (-60%)", "texto": "El video propone el Modelo Fraccional (dirección senior sin el costo fijo de una gerencia tradicional, reduciendo hasta 60% la carga fija). ¿Qué tan vendible lo ves en tu red actual?", "e1": "1 · Poco vendible", "e3": "3 · Requiere adaptación", "e5": "5 · Altamente atractivo"}, {"id": "P11", "sec": "S2", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Aceptación Dos Carriles sin Superposición", "texto": "El video separa dos carriles sin superposición: Carril Contractual/Forense en Minería vs. Carril Preventivo/Ejecutivo en Energía, PMO y MBA+MBI. ¿Qué tan cómodo te sientes con esa frontera?", "e1": "1 · Prefiero mezclar roles", "e3": "3 · Cómodo con ajustes", "e5": "5 · Totalmente cómodo"}, {"id": "P12", "sec": "S2", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Valor de la sinergia 1+1=3", "texto": "¿Qué tanto crees que el concepto '1 + 1 = 3' (unir orden temprano en obra con respaldo pericial) genera un diferenciador real frente a consultoras tradicionales?", "e1": "1 · Diferenciador bajo", "e3": "3 · Diferenciador medio", "e5": "5 · Diferenciador muy fuerte"}, {"id": "P13", "sec": "S2", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Valoración Curva S EVM 3 curvas", "texto": "En el video se muestra control EVM con 3 curvas (PV Planificado, EV/Proyección EAC y AC Costo Real) e indicadores SPI/CPI. ¿Qué tan crítico consideras instalar este estándar desde el inicio de un proyecto?", "e1": "1 · Poco prioritario", "e3": "3 · Útil en ciertos casos", "e5": "5 · Imprescindible"}, {"id": "P14", "sec": "S2", "dim": "T5_INTEGRIDAD", "pol": "DIRECTA", "rasgo": "Respaldo a NDA + No-Elusión + IP Propia", "texto": "El video cierra estableciendo NDA bilateral, No-Elusión y Propiedad Intelectual independiente. ¿Qué tan indispensable consideras firmar ese resguardo antes de intercambiar oportunidades?", "e1": "1 · Innecesario al inicio", "e3": "3 · Recomendable", "e5": "5 · Indispensable desde día 1"}, {"id": "P15", "sec": "S2", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Calidad percibida de narrativa ejecutiva", "texto": "¿Qué nivel de impacto comercial atribuyes a presentar propuestas mediante piezas audiovisuales ejecutivas y bilingües como el video mostrado hoy?", "e1": "1 · Impacto bajo", "e3": "3 · Impacto moderado", "e5": "5 · Alto impacto diferenciador"}, {"id": "P16", "sec": "S2", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Aplicabilidad del mensaje en gran minería", "texto": "¿En qué medida el lenguaje técnico-ejecutivo del video encaja con las expectativas de gerentes de proyecto y directores de contratos en gran minería?", "e1": "1 · Requiere rehacer tono", "e3": "3 · Encaje parcial", "e5": "5 · Encaje directo"}, {"id": "P17", "sec": "S2", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Disposición a mostrar material conjunto", "texto": "¿Qué tan dispuesto estás a utilizar una versión co-brandeada de este video y presentación ejecutiva para abrir puertas con clientes de tu red?", "e1": "1 · Poco dispuesto", "e3": "3 · Solo tras piloto", "e5": "5 · Muy dispuesto pronto"}, {"id": "P18", "sec": "S3", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Lectura optimista mercado Chile 2027-2028", "texto": "¿Cómo calificas la ventana de oportunidad en Chile 2027–2028 para servicios especializados en proyectos de Energía, BESS y Minería?", "e1": "1 · Mercado muy contractivo", "e3": "3 · Selectivo / estable", "e5": "5 · Gran ventana de expansión"}, {"id": "P19", "sec": "S3", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Convicción en ola BESS Chile", "texto": "Respecto a la capacidad instalada de energía en Chile y la necesidad urgente de equipamiento BESS, ¿qué tan alta ves la demanda de acompañamiento externo en los próximos 24 meses?", "e1": "1 · Demanda baja", "e3": "3 · Demanda moderada", "e5": "5 · Demanda crítica y creciente"}, {"id": "P20", "sec": "S3", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Exposición contractual en proyectos BESS", "texto": "¿Qué nivel de riesgo contractual y de reclamos (plazos de conexión, suministros, comisionamiento) proyectas en el despliegue de proyectos BESS en Chile?", "e1": "1 · Riesgo bajo", "e3": "3 · Riesgo moderado", "e5": "5 · Riesgo muy alto"}, {"id": "P21", "sec": "S3", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Reconocimiento brecha Energía/BESS", "texto": "En tu cartera actual, ¿qué tanto necesitas apoyarte en experiencia directa de megaproyectos de energía/BESS (>USD 500M) para competir con credibilidad en este segmento?", "e1": "1 · Ya cubro 100% Energía", "e3": "3 · Aporta respaldo útil", "e5": "5 · Es clave para entrar fuerte"}, {"id": "P22", "sec": "S3", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Acceso activo a ecosistema minero", "texto": "¿Qué nivel de acceso directo y vigente mantienes hoy a tomadores de decisión en minería (mandantes, contratistas USD 5M–60M o estudios jurídicos)?", "e1": "1 · Acceso limitado", "e3": "3 · Red activa moderada", "e5": "5 · Acceso directo y frecuente"}, {"id": "P23", "sec": "S3", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Foco en contratistas EPC/montaje", "texto": "¿Qué tan prioritario te parece enfocar el primer piloto conjunto en contratistas EPC/montaje medianos (que sufren erosión de margen) antes que solo en grandes mandantes?", "e1": "1 · Prefiero solo Tier-1", "e3": "3 · Enfoque mixto", "e5": "5 · Prioridad alta en contratistas"}, {"id": "P24", "sec": "S3", "dim": "T6_ALINEACION", "pol": "DIRECTA", "rasgo": "Paciencia frente al ciclo comercial B2B", "texto": "Considerando ciclos de venta B2B de 2 a 4 meses en minería y energía, ¿qué nivel de constancia puedes sostener en prospección antes de ver la primera facturación conjunta?", "e1": "1 · Necesito retorno inmediato", "e3": "3 · Constancia media", "e5": "5 · Alta constancia comercial"}, {"id": "P25", "sec": "S3", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Potencial de escalamiento Perú/LATAM", "texto": "¿Qué tan factible ves proyectar esta alianza desde Chile hacia proyectos minero-energéticos en Perú o LATAM a partir de fines de 2027?", "e1": "1 · Poco factible", "e3": "3 · Factible en 2028+", "e5": "5 · Muy factible con red actual"}, {"id": "P26", "sec": "S4", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Dominio técnico-forense y pericial", "texto": "¿En qué grado tu mayor fortaleza y zona de excelencia profesional se concentra en análisis técnico-forense, Primavera P6, productividad, claims y peritajes contractuales?", "e1": "1 · No es mi foco principal", "e3": "3 · Uno de varios focos", "e5": "5 · Es mi núcleo de excelencia"}, {"id": "P27", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "INVERSA", "rasgo": "Apetito por dirigir operación EPC diaria", "texto": "¿Cuánto te motiva dirigir personalmente la gestión operativa diaria de un proyecto en ejecución viva (coordinación de frentes en terreno, compras, caja, comités de avance continuos)?", "e1": "1 · Prefiero asesoría puntual", "e3": "3 · Depende del proyecto", "e5": "5 · Quiero dirigir operación diaria"}, {"id": "P28", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "INVERSA", "rasgo": "Vocación de Gerencia General / Finanzas MBA", "texto": "¿Qué tanto te interesa asumir el rol de dirección general, control presupuestario corporativo, márgenes MBA y estructura administrativa de una firma consultora?", "e1": "1 · Prefiero delegarlo", "e3": "3 · Participación parcial", "e5": "5 · Quiero liderar esa gestión"}, {"id": "P29", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Comodidad delegando PMO/MBA/Digital", "texto": "¿Qué tan cómodo te sentirías operando como Socio Director Técnico-Contractual/Forense mientras yo lidero la Dirección Ejecutiva, PMO Preventiva, Finanzas MBA y Estrategia Digital?", "e1": "1 · Nada cómodo", "e3": "3 · Cómodo con condiciones", "e5": "5 · Totalmente cómodo"}, {"id": "P30", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "INVERSA", "rasgo": "Experiencia real liderando P&L integral", "texto": "En tu trayectoria previa, ¿qué proporción de tus roles correspondió a dirigir proyectos completos con responsabilidad total de P&L, compras y construcción (vs. roles especialistas de Control/Contratos)?", "e1": "1 · Casi 100% Control/Contratos", "e3": "3 · Balance 50/50", "e5": "5 · Mayoría Dirección Integral P&L"}, {"id": "P31", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Preferencia por liderazgo claro por vertical", "texto": "Para evitar parálisis operativa en la alianza, ¿qué tanto apoyas un esquema con un Director Orquestador único en lo ejecutivo/comercial y autonomía tuya en lo técnico-contractual?", "e1": "1 · Prefiero co-dirección total", "e3": "3 · Modelo híbrido", "e5": "5 · Apoyo dirección orquestadora"}, {"id": "P32", "sec": "S4", "dim": "T2_BRECHA_PMO", "pol": "DIRECTA", "rasgo": "Delegación de marketing, branding y CRM", "texto": "¿Qué tan dispuesto estás a delegar completamente el diseño de branding, propuestas visuales, CRM comercial y fábrica de contenidos de la alianza?", "e1": "1 · Quiero controlarlo yo", "e3": "3 · Revisión conjunta", "e5": "5 · Delegación total con gusto"}, {"id": "P33", "sec": "S4", "dim": "T1_TECNICO_MIN", "pol": "DIRECTA", "rasgo": "Aporte en relatoría y posicionamiento legal", "texto": "¿Qué tan relevante consideras tu rol como relator técnico (AACE/SCL/FIDIC/NEC) y vínculo con estudios jurídicos para traccionar clientes de alto valor hacia la alianza?", "e1": "1 · Rol secundario", "e3": "3 · Aporte complementario", "e5": "5 · Motor principal de mi aporte"}, {"id": "P34", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "INVERSA", "rasgo": "Nivel operativo diario real de IA", "texto": "¿Cuál es tu nivel de uso técnico diario de Inteligencia Artificial hoy (1 = consultas básicas en chat · 2 = redacción/resúmenes · 3 = prompts estructurados · 4 = automatizaciones con APIs · 5 = sistemas multi-agente en producción)?", "e1": "1 · Consultas básicas chat", "e3": "3 · Prompts estructurados", "e5": "5 · Multi-agentes en producción"}, {"id": "P35", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "INVERSA", "rasgo": "% real de IA operando en entregables", "texto": "Más allá de la formación académica en IA aplicada a negocios, ¿qué grado de implementación automatizada real con IA tienes hoy operando en tus entregables a clientes (1 = 0% · 2 = ~20% · 3 = ~50% · 4 = ~75% · 5 = 100%)?", "e1": "1 · 0% (conceptual)", "e3": "3 · ~50% parcial", "e5": "5 · 100% en producción"}, {"id": "P36", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "INVERSA", "rasgo": "Capacidad técnica de programación/APIs", "texto": "¿Qué nivel de dominio práctico tienes desarrollando personalmente scripts en Python, SQL, integraciones vía API o flujos automatizados de datos sin ayuda externa?", "e1": "1 · Ninguno / no programo", "e3": "3 · Nivel intermedio", "e5": "5 · Desarrollo autónomo avanzado"}, {"id": "P37", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "INVERSA", "rasgo": "Dominio de BI y tableros automatizados", "texto": "¿En qué medida diseñas y mantienes personalmente arquitecturas de Inteligencia de Negocios (Power BI / modelos de datos / automatización de reportes) frente a trabajar en Excel y Primavera P6?", "e1": "1 · Principalmente Excel / P6", "e3": "3 · Uso intermedio de BI", "e5": "5 · Arquitecto BI autónomo"}, {"id": "P38", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "DIRECTA", "rasgo": "Valoración del criterio humano pericial", "texto": "¿Qué tan convencido estás de que en contratos y peritajes la IA debe operar como soporte analítico acelerador, manteniendo siempre validación técnica humana (Human-in-the-Loop)?", "e1": "1 · Automatizar sin filtro", "e3": "3 · Equilibrio según caso", "e5": "5 · Validación humana obligatoria"}, {"id": "P39", "sec": "S5", "dim": "T5_INTEGRIDAD", "pol": "DIRECTA", "rasgo": "Rigor en privacidad de datos con IA", "texto": "¿Qué importancia asignas a operar con entornos seguros y confidenciales de IA/datos para proteger información reservada de mandantes mineros y energéticos?", "e1": "1 · Baja preocupación", "e3": "3 · Cuidado estándar", "e5": "5 · Prioridad crítica"}, {"id": "P40", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "DIRECTA", "rasgo": "Cesión del liderazgo de IA a Helmut", "texto": "Si la alianza construye una vertical diferenciadora de 'PMO + Inteligencia de Negocios + IA Aplicada', ¿qué tan cómodo te sientes delegando en mí el liderazgo técnico y estratégico de esa área?", "e1": "1 · Quiero liderarla yo", "e3": "3 · Co-liderazgo técnico", "e5": "5 · Te cedo el liderazgo total"}, {"id": "P41", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "DIRECTA", "rasgo": "Autonomía en stack tecnológico e IP", "texto": "¿Qué grado de autonomía otorgarías al líder del área de IA y Datos para definir herramientas, automatizaciones y estándares de reportabilidad sin necesidad de abrir el código interno?", "e1": "1 · Exijo acceso total al stack", "e3": "3 · Validación de entregables", "e5": "5 · Autonomía plena por resultados"}, {"id": "P42", "sec": "S5", "dim": "T3_BRECHA_IA", "pol": "DIRECTA", "rasgo": "Necesidad percibida de apoyo IA/BI", "texto": "¿Cuánto valor inmediato aportaría a tu práctica actual contar con un socio que resuelva la capa de analítica de datos, tableros ejecutivos y automatización con IA?", "e1": "1 · Valor marginal", "e3": "3 · Aporte útil", "e5": "5 · Aporte transformador"}, {"id": "P43", "sec": "S6", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Unidad frente al cliente en desacuerdo", "texto": "CONFLICTO 1 · En una reunión con un gerente de proyecto BESS discrepas de un planteamiento mío en vivo. ¿Qué tan probable es que respaldes la unidad en sala y lo corrijamos en privado después (1 = corrijo en vivo sin filtro · 5 = cuido unidad en sala y ajusto en privado)?", "e1": "1 · Corrijo en vivo al instante", "e3": "3 · Matiz diplomático en sala", "e5": "5 · Respaldo en sala, ajuste privado"}, {"id": "P44", "sec": "S6", "dim": "T5_INTEGRIDAD", "pol": "DIRECTA", "rasgo": "Lealtad frente a intento de elusión", "texto": "CONFLICTO 2 · Un cliente energético que yo presenté te escribe por WhatsApp pidiendo cotizar aparte sin incluirme. ¿Qué tan firme sería tu postura de rechazar cotizar aparte e informarme de inmediato?", "e1": "1 · Lo atiendo para no perderlo", "e3": "3 · Evalúo según el monto", "e5": "5 · Rechazo y aviso de inmediato"}, {"id": "P45", "sec": "S6", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Capacidad de destrabar empates 1 a 1", "texto": "CONFLICTO 3 · A 2 horas de entregar una licitación estratégica estamos empatados 1 a 1 en una decisión clave. ¿Qué tan dispuesto estás a que dirima automáticamente el líder responsable de esa vertical (Comercial/PMO/IA vs. Forense/Contractual)?", "e1": "1 · Nunca cedo sin unanimidad", "e3": "3 · Solo en temas menores", "e5": "5 · Respeto al líder de la vertical"}, {"id": "P46", "sec": "S6", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Equidad ante reparto asimétrico 75/25", "texto": "CONFLICTO 4 · Tú originas un cliente minero, pero el 75% de las horas de ejecución, BI y dirección fraccional recae en mí. ¿Qué tanto apoyas separar un fee de originación (10–20%) y repartir el resto proporcionalmente al trabajo efectivo?", "e1": "1 · Exijo 50/50 siempre", "e3": "3 · Negociable caso a caso", "e5": "5 · Totalmente justo y proporcional"}, {"id": "P47", "sec": "S6", "dim": "T5_INTEGRIDAD", "pol": "DIRECTA", "rasgo": "Defensa estricta de Propiedad Intelectual", "texto": "CONFLICTO 5 · Un mandante grande ofrece duplicar los honorarios si entregamos abiertos nuestros modelos internos de IA, flujos y plantillas propietarias. ¿Qué tan firme sería tu negativa a ceder nuestra propiedad intelectual?", "e1": "1 · Acepto si pagan el doble", "e3": "3 · Negociaría entrega parcial", "e5": "5 · Negativa firme: solo entregables"}, {"id": "P48", "sec": "S6", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Templanza y enfoque en solución bajo crisis", "texto": "CONFLICTO 6 · A 24 horas de un directorio detectamos un error relevante en cifras preparadas por la contraparte. ¿Qué nivel de orientación a solución conjunta sin escalar culpas personales tendrías?", "e1": "1 · Deslindo responsabilidad", "e3": "3 · Corrijo con reclamo formal", "e5": "5 · Foco 100% solución conjunta"}, {"id": "P49", "sec": "S6", "dim": "T5_INTEGRIDAD", "pol": "DIRECTA", "rasgo": "Manejo transparente de conflicto de interés", "texto": "CONFLICTO 7 · Aparece un proyecto muy rentable donde existe vínculo previo con la contraparte (contratista vs. mandante). ¿Qué nivel de rigor aplicarías para declararlo por escrito y abstenerse si compromete ética o reputación?", "e1": "1 · Manejo informal sin aviso", "e3": "3 · Evalúo si es visible", "e5": "5 · Transparencia total escrita"}, {"id": "P50", "sec": "S6", "dim": "T4_PERSONALIDAD", "pol": "DIRECTA", "rasgo": "Disciplina ante reglas de compromiso", "texto": "CONFLICTO 8 · Si durante 3 semanas seguidas uno de los socios falta a los martes 16:00 o no cumple acuerdos comerciales por carga propia, ¿qué tanto respaldas activar reglas objetivas de revisión o ajuste de participación?", "e1": "1 · Prefiero flexibilidad sin reglas", "e3": "3 · Conversación informal", "e5": "5 · Reglas objetivas de cumplimiento"}];
-const SCENARIOS = {
-  optimo: {"P01": 5, "P02": 4, "P03": 4, "P04": 5, "P05": 4, "P06": 5, "P07": 5, "P08": 4, "P09": 5, "P10": 4, "P11": 5, "P12": 5, "P13": 5, "P14": 5, "P15": 4, "P16": 5, "P17": 4, "P18": 4, "P19": 5, "P20": 5, "P21": 5, "P22": 5, "P23": 4, "P24": 4, "P25": 4, "P26": 5, "P27": 2, "P28": 1, "P29": 5, "P30": 2, "P31": 4, "P32": 5, "P33": 5, "P34": 2, "P35": 1, "P36": 1, "P37": 2, "P38": 5, "P39": 5, "P40": 5, "P41": 5, "P42": 5, "P43": 5, "P44": 5, "P45": 4, "P46": 4, "P47": 5, "P48": 5, "P49": 5, "P50": 4},
-  ego: {"P01": 4, "P02": 3, "P03": 3, "P04": 3, "P05": 3, "P06": 3, "P07": 4, "P08": 3, "P09": 4, "P10": 3, "P11": 3, "P12": 4, "P13": 5, "P14": 4, "P15": 3, "P16": 4, "P17": 3, "P18": 4, "P19": 4, "P20": 5, "P21": 2, "P22": 5, "P23": 3, "P24": 3, "P25": 4, "P26": 5, "P27": 4, "P28": 4, "P29": 2, "P30": 4, "P31": 2, "P32": 2, "P33": 5, "P34": 3, "P35": 3, "P36": 3, "P37": 3, "P38": 5, "P39": 5, "P40": 2, "P41": 2, "P42": 3, "P43": 2, "P44": 4, "P45": 2, "P46": 2, "P47": 4, "P48": 3, "P49": 4, "P50": 3},
-  rival: {"P01": 3, "P02": 2, "P03": 2, "P04": 2, "P05": 2, "P06": 2, "P07": 2, "P08": 2, "P09": 3, "P10": 2, "P11": 2, "P12": 3, "P13": 4, "P14": 2, "P15": 3, "P16": 3, "P17": 2, "P18": 3, "P19": 4, "P20": 4, "P21": 1, "P22": 4, "P23": 2, "P24": 2, "P25": 3, "P26": 4, "P27": 5, "P28": 4, "P29": 1, "P30": 4, "P31": 1, "P32": 1, "P33": 4, "P34": 4, "P35": 4, "P36": 4, "P37": 4, "P38": 4, "P39": 3, "P40": 1, "P41": 1, "P42": 2, "P43": 1, "P44": 2, "P45": 1, "P46": 1, "P47": 2, "P48": 2, "P49": 3, "P50": 2}
-};
+const SCENARIOS = { optimo: {"P01": 5, "P02": 4, "P03": 4, "P04": 5, "P05": 4, "P06": 5, "P07": 5, "P08": 4, "P09": 5, "P10": 4, "P11": 5, "P12": 5, "P13": 5, "P14": 5, "P15": 4, "P16": 5, "P17": 4, "P18": 4, "P19": 5, "P20": 5, "P21": 5, "P22": 5, "P23": 4, "P24": 4, "P25": 4, "P26": 5, "P27": 2, "P28": 1, "P29": 5, "P30": 2, "P31": 4, "P32": 5, "P33": 5, "P34": 2, "P35": 1, "P36": 1, "P37": 2, "P38": 5, "P39": 5, "P40": 5, "P41": 5, "P42": 5, "P43": 5, "P44": 5, "P45": 4, "P46": 4, "P47": 5, "P48": 5, "P49": 5, "P50": 4}, ego: {"P01": 4, "P02": 3, "P03": 3, "P04": 3, "P05": 3, "P06": 3, "P07": 4, "P08": 3, "P09": 4, "P10": 3, "P11": 3, "P12": 4, "P13": 5, "P14": 4, "P15": 3, "P16": 4, "P17": 3, "P18": 4, "P19": 4, "P20": 5, "P21": 2, "P22": 5, "P23": 3, "P24": 3, "P25": 4, "P26": 5, "P27": 4, "P28": 4, "P29": 2, "P30": 4, "P31": 2, "P32": 2, "P33": 5, "P34": 3, "P35": 3, "P36": 3, "P37": 3, "P38": 5, "P39": 5, "P40": 2, "P41": 2, "P42": 3, "P43": 2, "P44": 4, "P45": 2, "P46": 2, "P47": 4, "P48": 3, "P49": 4, "P50": 3}, rival: {"P01": 3, "P02": 2, "P03": 2, "P04": 2, "P05": 2, "P06": 2, "P07": 2, "P08": 2, "P09": 3, "P10": 2, "P11": 2, "P12": 3, "P13": 4, "P14": 2, "P15": 3, "P16": 3, "P17": 2, "P18": 3, "P19": 4, "P20": 4, "P21": 1, "P22": 4, "P23": 2, "P24": 2, "P25": 3, "P26": 4, "P27": 5, "P28": 4, "P29": 1, "P30": 4, "P31": 1, "P32": 1, "P33": 4, "P34": 4, "P35": 4, "P36": 4, "P37": 4, "P38": 4, "P39": 3, "P40": 1, "P41": 1, "P42": 2, "P43": 1, "P44": 2, "P45": 1, "P46": 1, "P47": 2, "P48": 2, "P49": 3, "P50": 2} };
 const COMMENTS = {"optimo": {"cOrigen": "Llegué por tu publicación técnica en LinkedIn sobre PMO en megaproyectos de energía (>USD 500M) y coincidimos en contactos comunes de Concepción.", "cBess": "Diagnóstico express + implantación PMO preventiva y blindaje contractual para contratistas EPC de retrofit BESS en plantas solares existentes (USD 10M–50M).", "cIa": "Uso ChatGPT/Copilot para redactar informes y Excel + Primavera P6 para control. No programo ni automatizo tableros BI; me encantaría delegarte toda esa capa digital.", "cFinal": "Muy entusiasmado con fijar los martes a las 16:00 hrs y coordinar nuestro café presencial en Concepción tras Año Nuevo."}, "ego": {"cOrigen": "Búsqueda directa en LinkedIn de consultores independientes en proyectos de energía.", "cBess": "Asesoría contractual y claims en contratos BESS; prefiero liderar la relación directa con gerentes generales.", "cIa": "Cursé un diplomado en IA aplicada a negocios y quiero armar mi propio ecosistema de Project Controls con IA junto con un socio técnico.", "cFinal": "Prefiero revisar caso a caso antes de definir un esquema fijo."}, "rival": {"cOrigen": "Exploración de mercado para conocer qué herramientas de automatización e IA se están ofreciendo en proyectos.", "cBess": "Ver qué clientes están activos en BESS y evaluar colaboraciones puntuales sin exclusividad.", "cIa": "Ya estoy desarrollando mis propios flujos con IA y me interesa conocer qué plataformas y plantillas utilizas.", "cFinal": "Conversamos más adelante según disponibilidad."}};
-
 const DIMS_META = [
-  { key: "T1_TECNICO_MIN", code: "T1", label: "Capacidad Técnico-Minería", full: "T1 · Capacidad Técnico-Contractual y Forense (Minería)", target: 75, weight: 0.15 },
-  { key: "T2_BRECHA_PMO",  code: "T2", label: "Brecha PMO / MBA",          full: "T2 · Brecha PMO Integral y MBA (Cede Liderazgo Ejecutivo)", target: 65, weight: 0.22 },
-  { key: "T3_BRECHA_IA",   code: "T3", label: "Brecha IA (Líder Helmut)",  full: "T3 · Brecha IA Aplicada (Liderazgo IA 100% Helmut)", target: 65, weight: 0.23 },
-  { key: "T4_PERSONALIDAD",code: "T4", label: "Personalidad Colaborativa", full: "T4 · Personalidad Colaborativa vs. Ego/Control (Conflictos)", target: 70, weight: 0.15 },
-  { key: "T5_INTEGRIDAD",  code: "T5", label: "Integridad e IP",           full: "T5 · Integridad Comercial, No-Elusión y Respeto por IP", target: 80, weight: 0.15 },
-  { key: "T6_ALINEACION",  code: "T6", label: "Alineación Video/BESS",     full: "T6 · Alineación con Video, Oportunidad BESS y Compromiso", target: 70, weight: 0.10 }
+  { key: "T1_TECNICO_MIN", code: "T1", full: "T1 · Capacidad Técnico-Contractual y Forense (Minería)", target: 75, weight: 0.15 },
+  { key: "T2_BRECHA_PMO",  code: "T2", full: "T2 · Brecha PMO Integral y MBA (Cede Liderazgo Ejecutivo)", target: 65, weight: 0.22 },
+  { key: "T3_BRECHA_IA",   code: "T3", full: "T3 · Brecha IA Aplicada (Liderazgo IA 100% Helmut)", target: 65, weight: 0.23 },
+  { key: "T4_PERSONALIDAD",code: "T4", full: "T4 · Personalidad Colaborativa vs. Ego/Control (Conflictos)", target: 70, weight: 0.15 },
+  { key: "T5_INTEGRIDAD",  code: "T5", full: "T5 · Integridad Comercial, No-Elusión y Respeto por IP", target: 80, weight: 0.15 },
+  { key: "T6_ALINEACION",  code: "T6", full: "T6 · Alineación con Video, Oportunidad BESS y Compromiso", target: 70, weight: 0.10 }
 ];
 
-let CUR_SCENARIO = "optimo";
+const USERS = {
+  "helmut@demo.cl":   { code: "ADMIN-2027", nombre: "Helmut Ritter (Admin)", rol: "ADMIN" },
+  "invitado@demo.cl": { code: "DEMO-2027",  nombre: "Socio Invitado (Demo)", rol: "GUEST" }
+};
+
+let ROLE = null, USER_EMAIL = "", CUR_SCENARIO = "optimo", STEP = 0;
 let RESP = Object.assign({}, SCENARIOS.optimo);
-let STEP = 0;
+
+function quickLogin(em, cd) {
+  document.getElementById("emailIn").value = em;
+  document.getElementById("codeIn").value = cd;
+  doLogin();
+}
+
+function doLogin() {
+  const em = document.getElementById("emailIn").value.trim().toLowerCase();
+  const cd = document.getElementById("codeIn").value.trim().toUpperCase();
+  const err = document.getElementById("loginErr");
+  err.style.display = "none";
+  const u = USERS[em];
+  if (!u || u.code !== cd) {
+    err.textContent = "Acceso denegado. Solo correos y claves nominales autorizados pueden ingresar a esta plataforma.";
+    err.style.display = "block";
+    return;
+  }
+  ROLE = u.rol;
+  USER_EMAIL = em;
+  document.getElementById("loginGate").style.display = "none";
+  document.getElementById("doneGuestScreen").style.display = "none";
+  document.getElementById("mainApp").style.display = "block";
+  document.getElementById("lockPill").innerHTML = `🔒 ${u.nombre} <button class="logout-link" onclick="doLogout()">Cambiar Rol</button>`;
+
+  const wm = document.getElementById("watermark");
+  wm.style.display = "block";
+  const stamp = ("ACCESO PRIVADO · " + em + "   ").repeat(4);
+  wm.innerHTML = Array(12).fill(stamp).join("<br>");
+
+  if (ROLE === "ADMIN") {
+    document.getElementById("adminControls").style.display = "flex";
+    switchView("dash");
+  } else {
+    document.getElementById("adminControls").style.display = "none";
+    STEP = 0;
+    switchView("survey");
+  }
+}
+
+function doLogout() {
+  ROLE = null;
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("doneGuestScreen").style.display = "none";
+  document.getElementById("loginGate").style.display = "block";
+  document.getElementById("watermark").style.display = "none";
+  document.getElementById("lockPill").textContent = "🔒 ACCESO RESTRINGIDO NOMINAL";
+}
 
 function switchView(v) {
+  if (ROLE !== "ADMIN" && v === "dash") return;
   document.getElementById("viewDash").style.display = v === "dash" ? "block" : "none";
   document.getElementById("viewSurvey").style.display = v === "survey" ? "block" : "none";
   document.getElementById("tabDash").classList.toggle("active", v === "dash");
@@ -408,12 +473,18 @@ function switchView(v) {
 function loadScenario(name) {
   CUR_SCENARIO = name;
   RESP = Object.assign({}, SCENARIOS[name]);
-  ["optimo", "ego", "rival"].forEach(k => {
-    const id = k === "optimo" ? "scOptimo" : (k === "ego" ? "scEgo" : "scRival");
+  ["optimo","ego","rival"].forEach(k => {
+    const id = k==="optimo"?"scOptimo":(k==="ego"?"scEgo":"scRival");
     document.getElementById(id).classList.toggle("active-sc", k === name);
   });
   renderDashboard();
   if (document.getElementById("viewSurvey").style.display !== "none") renderSurvey();
+}
+
+function submitGuest() {
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("doneGuestScreen").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function computeMetrics() {
@@ -421,171 +492,98 @@ function computeMetrics() {
   DIMS_META.forEach(d => buckets[d.key] = []);
   PREGUNTAS.forEach(p => {
     const raw = Number(RESP[p.id] || 3);
-    const adj = p.pol === "INVERSA" ? (6 - raw) : raw;
-    buckets[p.dim].push(adj);
+    buckets[p.dim].push(p.pol === "INVERSA" ? (6 - raw) : raw);
   });
   const scores = {};
   let globalScore = 0;
   DIMS_META.forEach(d => {
     const arr = buckets[d.key];
-    const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-    const pct = Math.round(((avg - 1) / 4) * 100);
+    const pct = Math.round((((arr.reduce((a,b)=>a+b,0)/arr.length) - 1) / 4) * 100);
     scores[d.key] = pct;
     globalScore += pct * d.weight;
   });
   globalScore = Math.round(globalScore);
-
-  const t1 = scores.T1_TECNICO_MIN, t2 = scores.T2_BRECHA_PMO, t3 = scores.T3_BRECHA_IA;
-  const t4 = scores.T4_PERSONALIDAD, t5 = scores.T5_INTEGRIDAD, t6 = scores.T6_ALINEACION;
-
+  const t3 = scores.T3_BRECHA_IA, t4 = scores.T4_PERSONALIDAD, t5 = scores.T5_INTEGRIDAD;
   let vClass = "v-amber", vTitle = "AMARILLO · ALIADO TÉCNICO POR PROYECTO (NO SOCIEDAD IGUALITARIA)";
-  let vSub = "Aporta experiencia minera, pero existen tensiones de ego, liderazgo o ambición en IA. Mantener en subcontrato o Joint Bid por encargo puntual con IP separada.";
+  let vSub = "Aporta experiencia minera, pero existen tensiones de ego, liderazgo o ambición en IA. Mantener en subcontrato o Joint Bid por encargo puntual.";
   if (globalScore >= 75 && t3 >= 60 && t5 >= 75 && t4 >= 65) {
-    vClass = "v-green";
-    vTitle = "VERDE · SOCIO ESTRATÉGICO ÓPTIMO (LIDERAZGO HELMUT VALIDADO)";
-    vSub = "Confirma la brecha justa: fuerte en minería/forense, cede naturalmente la Dirección Ejecutiva (PMO/MBA) y el liderazgo total de IA/BI, con alta integridad y madurez en conflictos.";
+    vClass = "v-green"; vTitle = "VERDE · SOCIO ESTRATÉGICO ÓPTIMO (LIDERAZGO HELMUT VALIDADO)";
+    vSub = "Confirma la brecha justa: fuerte en minería/forense, cede naturalmente la Dirección Ejecutiva (PMO/MBA) y el liderazgo total de IA/BI, con alta integridad.";
   } else if (globalScore < 55 || t5 < 60 || t3 < 40) {
-    vClass = "v-red";
-    vTitle = "ROJO · ALERTA DE RIVALIDAD / CHOQUE DE LIDERAZGO O IA";
-    vSub = "Riesgo alto de competencia directa en IA/PMO o baja lealtad en no-elusión/IP. No avanzar a sociedad ni compartir herramientas ni cartera.";
+    vClass = "v-red"; vTitle = "ROJO · ALERTA DE RIVALIDAD / CHOQUE DE LIDERAZGO O IA";
+    vSub = "Riesgo alto de competencia directa en IA/PMO o baja lealtad en no-elusión/IP. No avanzar a sociedad ni compartir herramientas.";
   }
   return { scores, globalScore, vClass, vTitle, vSub };
 }
 
 function drawRadar(scores) {
-  const size = 340, cx = 170, cy = 165, R = 112;
-  const n = DIMS_META.length;
-  const pt = (idx, pct) => {
-    const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
-    const r = (pct / 100) * R;
-    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  const size = 340, cx = 170, cy = 165, R = 112, n = DIMS_META.length;
+  const pt = (i, pct) => {
+    const a = -Math.PI/2 + (i*2*Math.PI)/n, r = (pct/100)*R;
+    return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
   };
-
-  let gridSvg = "";
-  [25, 50, 75, 100].forEach(lvl => {
-    const pts = DIMS_META.map((_, i) => pt(i, lvl).map(v => v.toFixed(1)).join(",")).join(" ");
-    gridSvg += `<polygon points="${pts}" fill="none" stroke="#CBD5E1" stroke-width="1"/>`;
+  let g = "", ax = "", lb = "", dt = "";
+  [25,50,75,100].forEach(l => g += `<polygon points="${DIMS_META.map((_,i)=>pt(i,l).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#CBD5E1"/>`);
+  DIMS_META.forEach((d,i) => {
+    const [x2,y2] = pt(i,100), [lx,ly] = pt(i,124), [dx,dy] = pt(i,scores[d.key]);
+    ax += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#CBD5E1"/>`;
+    const anc = lx < cx-15 ? "end" : (lx > cx+15 ? "start" : "middle");
+    lb += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" fill="#243B53" font-size="11" font-weight="700" font-family="Nunito">${d.code} · ${scores[d.key]}%</text>`;
+    dt += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.5" fill="#243B53" stroke="#FFFFFF" stroke-width="1.5"/>`;
   });
-
-  let axesSvg = "";
-  let labelsSvg = "";
-  DIMS_META.forEach((d, i) => {
-    const [x2, y2] = pt(i, 100);
-    axesSvg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#CBD5E1" stroke-width="1"/>`;
-    const [lx, ly] = pt(i, 124);
-    const anchor = lx < cx - 15 ? "end" : (lx > cx + 15 ? "start" : "middle");
-    labelsSvg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="#243B53" font-size="11" font-weight="700" font-family="Nunito">${d.code} · ${scores[d.key]}%</text>`;
-  });
-
-  const targetPts = DIMS_META.map((d, i) => pt(i, d.target).map(v => v.toFixed(1)).join(",")).join(" ");
-  const valPts = DIMS_META.map((d, i) => pt(i, scores[d.key]).map(v => v.toFixed(1)).join(",")).join(" ");
-  let dotsSvg = "";
-  DIMS_META.forEach((d, i) => {
-    const [dx, dy] = pt(i, scores[d.key]);
-    dotsSvg += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.5" fill="#243B53" stroke="#FFFFFF" stroke-width="1.5"/>`;
-  });
-
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    ${gridSvg}${axesSvg}
-    <polygon points="${targetPts}" fill="rgba(166,138,100,0.14)" stroke="#A68A64" stroke-width="2" stroke-dasharray="5 4"/>
-    <polygon points="${valPts}" fill="rgba(36,59,83,0.32)" stroke="#243B53" stroke-width="2.5"/>
-    ${dotsSvg}${labelsSvg}
-  </svg>`;
+  const tPts = DIMS_META.map((d,i)=>pt(i,d.target).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const vPts = DIMS_META.map((d,i)=>pt(i,scores[d.key]).map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${g}${ax}<polygon points="${tPts}" fill="rgba(166,138,100,0.14)" stroke="#A68A64" stroke-width="2" stroke-dasharray="5 4"/><polygon points="${vPts}" fill="rgba(36,59,83,0.32)" stroke="#243B53" stroke-width="2.5"/>${dt}${lb}</svg>`;
 }
 
 function renderDashboard() {
-  const m = computeMetrics();
-  const s = m.scores;
-
-  const vb = document.getElementById("verdictBanner");
-  vb.className = "verdict-banner " + m.vClass;
+  const m = computeMetrics(), s = m.scores;
+  document.getElementById("verdictBanner").className = "verdict-banner " + m.vClass;
   document.getElementById("verdictTitle").textContent = m.vTitle;
   document.getElementById("verdictSub").textContent = m.vSub;
   document.getElementById("globalScoreVal").textContent = m.globalScore;
 
-  const brechaLid = Math.round((s.T2_BRECHA_PMO + s.T3_BRECHA_IA) / 2);
-  const persLeal = Math.round((s.T4_PERSONALIDAD + s.T5_INTEGRIDAD) / 2);
-  const traccion = Math.round((s.T1_TECNICO_MIN + s.T6_ALINEACION) / 2);
-
-  document.getElementById("kpiBrecha").textContent = brechaLid + "%";
-  document.getElementById("kpiBrechaDesc").textContent = brechaLid >= 65 ? "Brecha ideal: se motiva como socio técnico sin disputar tu mando." : "Brecha estrecha: riesgo de roce por liderazgo ejecutivo/digital.";
+  const br = Math.round((s.T2_BRECHA_PMO + s.T3_BRECHA_IA)/2);
+  const pl = Math.round((s.T4_PERSONALIDAD + s.T5_INTEGRIDAD)/2);
+  const tr = Math.round((s.T1_TECNICO_MIN + s.T6_ALINEACION)/2);
+  document.getElementById("kpiBrecha").textContent = br + "%";
+  document.getElementById("kpiBrechaDesc").textContent = br >= 65 ? "Brecha ideal a favor de tu liderazgo ejecutivo y digital." : "Brecha estrecha: riesgo de disputa de liderazgo.";
   document.getElementById("kpiIa").textContent = s.T3_BRECHA_IA + "%";
-  document.getElementById("kpiIaDesc").textContent = s.T3_BRECHA_IA >= 65 ? "Confirmado: puedes liderar el área de IA y Datos con autonomía." : "Alerta: busca intervenir o liderar el stack tecnológico de IA.";
-  document.getElementById("kpiPers").textContent = persLeal + "%";
-  document.getElementById("kpiPersDesc").textContent = persLeal >= 75 ? "Alta lealtad comercial, unidad frente al cliente y ética IP." : "Revisar respuestas en conflictos de sala, elusión y propiedad intelectual.";
-  document.getElementById("kpiTracc").textContent = traccion + "%";
-  document.getElementById("kpiTraccDesc").textContent = traccion >= 72 ? "Fuerte tracción conjunta para piloto BESS / Minería Q1 2027." : "Tracción moderada; validar prioridad comercial antes de invertir horas.";
+  document.getElementById("kpiIaDesc").textContent = s.T3_BRECHA_IA >= 65 ? "Confirmado: puedes liderar el área IA con autonomía." : "Alerta: busca intervenir o liderar el stack IA.";
+  document.getElementById("kpiPers").textContent = pl + "%";
+  document.getElementById("kpiPersDesc").textContent = pl >= 75 ? "Alta lealtad comercial, unidad frente al cliente y ética IP." : "Revisar respuestas en conflictos de sala y no-elusión.";
+  document.getElementById("kpiTracc").textContent = tr + "%";
+  document.getElementById("kpiTraccDesc").textContent = tr >= 72 ? "Fuerte potencial para piloto BESS / Minería Q1 2027." : "Tracción moderada; validar prioridad comercial.";
 
   document.getElementById("radarWrap").innerHTML = drawRadar(s);
-
-  let barsHtml = "";
-  DIMS_META.forEach(d => {
-    const val = s[d.key];
-    const ok = val >= d.target;
-    const color = ok ? "#243B53" : (val >= d.target - 15 ? "#A68A64" : "#B91C1C");
-    barsHtml += `
-      <div class="bar-row">
-        <div class="bar-head"><span>${d.full}</span><span style="color:${color}">${val}% (Meta ≥${d.target}%)</span></div>
-        <div class="bar-track">
-          <div class="bar-fill" style="width:${val}%; background:${color};"></div>
-          <div class="bar-target" style="left:${d.target}%;" title="Meta Ideal ${d.target}%"></div>
-        </div>
-      </div>`;
-  });
-  document.getElementById("barsWrap").innerHTML = barsHtml;
-
-  // Insights de Personalidad, Capacidades y Habilidades
-  const p43 = RESP.P43, p44 = RESP.P44, p45 = RESP.P45, p47 = RESP.P47;
-  const p34 = RESP.P34, p36 = RESP.P36, p40 = RESP.P40, p41 = RESP.P41;
-  const p26 = RESP.P26, p27 = RESP.P27, p29 = RESP.P29;
+  document.getElementById("barsWrap").innerHTML = DIMS_META.map(d => {
+    const v = s[d.key], c = v >= d.target ? "#243B53" : (v >= d.target-15 ? "#A68A64" : "#B91C1C");
+    return `<div class="bar-row"><div class="bar-head"><span>${d.full}</span><span style="color:${c}">${v}% (Meta ≥${d.target}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${v}%; background:${c};"></div><div class="bar-target" style="left:${d.target}%;"></div></div></div>`;
+  }).join("");
 
   document.getElementById("insPersonalidad").innerHTML = `
-    <div class="ins-item"><strong>Estilo ante desacuerdo en sala (P43=${p43}/5):</strong> ${p43 >= 4 ? '<span class="badge b-green">Diplomático / Leal</span> Cuida la unidad frente al cliente.' : '<span class="badge b-red">Confrontacional</span> Riesgo de desautorizarte en vivo.'}</div>
-    <div class="ins-item"><strong>Toma de decisiones en empate (P45=${p45}/5):</strong> ${p45 >= 4 ? '<span class="badge b-green">Pragmático</span> Acepta que dirima el líder de la vertical.' : '<span class="badge b-amber">Controlador</span> Exige unanimidad o veto.'}</div>
-    <div class="ins-item"><strong>Integridad / No-Elusión (P44=${p44}/5 · P47=${p47}/5):</strong> ${(p44>=4 && p47>=4) ? '<span class="badge b-green">Alta Ética</span> Protege al socio y la propiedad intelectual.' : '<span class="badge b-red">Bandera Roja</span> Riesgo comercial o fuga de IP.'}</div>
-  `;
-
+    <div class="ins-item"><strong>Desacuerdo en sala (P43=${RESP.P43}/5):</strong> ${RESP.P43>=4?'<span class="badge b-green">Diplomático</span> Cuida unidad.':'<span class="badge b-red">Confrontacional</span> Riesgo en vivo.'}</div>
+    <div class="ins-item"><strong>Empate 1 a 1 (P45=${RESP.P45}/5):</strong> ${RESP.P45>=4?'<span class="badge b-green">Pragmático</span> Respeta al líder de vertical.':'<span class="badge b-amber">Controlador</span> Exige veto.'}</div>
+    <div class="ins-item"><strong>No-Elusión e IP (P44=${RESP.P44}/5 · P47=${RESP.P47}/5):</strong> ${(RESP.P44>=4&&RESP.P47>=4)?'<span class="badge b-green">Alta Ética</span> Protege socio e IP.':'<span class="badge b-red">Bandera Roja</span> Riesgo comercial/IP.'}</div>`;
   document.getElementById("insCapacidades").innerHTML = `
-    <div class="ins-item"><strong>Núcleo Técnico-Minero (P26=${p26}/5):</strong> ${p26 >= 4 ? '<span class="badge b-green">Especialista Senior</span> Fuerte en forense, contratos y minería.' : '<span class="badge b-amber">Generalista</span> Menor diferenciación pericial.'}</div>
-    <div class="ins-item"><strong>Uso Real IA vs. Diplomado (P34=${p34}/5 · P36=${p36}/5):</strong> ${(p34<=2 && p36<=2) ? '<span class="badge b-green">IA Conceptual</span> No programa ni automatiza; brecha ideal a tu favor.' : '<span class="badge b-red">IA Avanzada</span> Puede competirte el rol tecnológico.'}</div>
-    <div class="ins-item"><strong>Cesión Liderazgo IA/BI (P40=${p40}/5 · P41=${p41}/5):</strong> ${(p40>=4 && p41>=4) ? '<span class="badge b-green">Liderazgo IA 100% Helmut</span> Acepta autonomía sin abrir código.' : '<span class="badge b-red">Disputa IA</span> Pide co-liderar o ver el stack interno.'}</div>
-  `;
-
+    <div class="ins-item"><strong>Núcleo Minería (P26=${RESP.P26}/5):</strong> ${RESP.P26>=4?'<span class="badge b-green">Especialista Senior</span> Forense y contratos.':'<span class="badge b-amber">Generalista</span>'}</div>
+    <div class="ins-item"><strong>IA Real vs. Diplomado (P34=${RESP.P34}/5 · P36=${RESP.P36}/5):</strong> ${(RESP.P34<=2&&RESP.P36<=2)?'<span class="badge b-green">IA Conceptual</span> Brecha ideal a tu favor.':'<span class="badge b-red">IA Avanzada</span> Riesgo de competencia.'}</div>
+    <div class="ins-item"><strong>Liderazgo IA (P40=${RESP.P40}/5 · P41=${RESP.P41}/5):</strong> ${(RESP.P40>=4&&RESP.P41>=4)?'<span class="badge b-green">100% Helmut</span> Autonomía sin abrir código.':'<span class="badge b-red">Disputa IA</span> Pide acceso al stack.'}</div>`;
   document.getElementById("insHabilidades").innerHTML = `
-    <div class="ins-item"><strong>Gestión Operativa Diaria (P27=${p27}/5 · P29=${p29}/5):</strong> ${(p27<=2 && p29>=4) ? '<span class="badge b-green">Encaje Perfecto</span> Prefiere rol técnico y te cede PMO/MBA.' : '<span class="badge b-amber">Solapamiento</span> Quiere intervenir en dirección ejecutiva.'}</div>
-    <div class="ins-item"><strong>Compromiso Semanal (P06=${RESP.P06}/5 · P50=${RESP.P50}/5):</strong> ${(RESP.P06>=4 && RESP.P50>=4) ? '<span class="badge b-green">Alta Disciplina</span> Listo para martes 16:00 y reglas claras.' : '<span class="badge b-amber">Baja Disciplina</span> Riesgo de postergaciones.'}</div>
-    <div class="ins-item"><strong>Estructura Recomendada:</strong> ${m.vClass === 'v-green' ? '<strong>Socio Estratégico</strong> (Helmut: Director Ejecutivo/PMO/IA · Contraparte: Director Técnico-Minería) + NDA + Piloto BESS.' : (m.vClass === 'v-amber' ? '<strong>Aliado por Proyecto (Joint Bid)</strong> sin ceder liderazgo ni IP.' : '<strong>No asociarse</strong>; mantener solo contacto cordial de red.')}</div>
-  `;
+    <div class="ins-item"><strong>Gestión Operativa (P27=${RESP.P27}/5 · P29=${RESP.P29}/5):</strong> ${(RESP.P27<=2&&RESP.P29>=4)?'<span class="badge b-green">Encaje Perfecto</span> Cede PMO/MBA.':'<span class="badge b-amber">Solapamiento</span> Quiere dirigir operación.'}</div>
+    <div class="ins-item"><strong>Disciplina Martes 16h (P06=${RESP.P06}/5 · P50=${RESP.P50}/5):</strong> ${(RESP.P06>=4&&RESP.P50>=4)?'<span class="badge b-green">Alta Disciplina</span>':'<span class="badge b-amber">Baja Disciplina</span>'}</div>
+    <div class="ins-item"><strong>Arquitectura Sugerida:</strong> ${m.vClass==='v-green'?'<strong>Socio Estratégico</strong> (Helmut: Director Ejecutivo/PMO/IA) + NDA + Piloto BESS.':(m.vClass==='v-amber'?'<strong>Aliado por Proyecto</strong> (Joint Bid) sin ceder liderazgo.':'<strong>No asociarse</strong>; solo contacto de red.')}</div>`;
 
-  // Detector automático de puntos críticos
-  const keyChecks = ["P27", "P28", "P29", "P34", "P36", "P40", "P41", "P43", "P44", "P45", "P46", "P47"];
-  let rowsHtml = "";
-  keyChecks.forEach(qid => {
-    const p = PREGUNTAS.find(x => x.id === qid);
-    const raw = RESP[qid];
-    const eff = p.pol === "INVERSA" ? (6 - raw) : raw;
-    let st = '<span class="badge b-green">Óptimo</span>';
-    let note = "Alineado con tu liderazgo y la estabilidad de la alianza.";
-    if (eff <= 2) {
-      st = '<span class="badge b-red">Alerta Roja</span>';
-      note = p.pol === "INVERSA"
-        ? "Puntaje alto en ítem inverso: invade tu espacio de liderazgo en PMO/IA."
-        : "Respuesta desfavorable en punto crítico de lealtad, liderazgo o conflicto.";
-    } else if (eff === 3) {
-      st = '<span class="badge b-amber">Matiz / Aclarar</span>';
-      note = "Zona intermedia: conversar explícitamente en la Reunión del martes 05/01.";
-    }
-    rowsHtml += `<tr><td><strong>${p.id}</strong></td><td>${p.rasgo}</td><td>${raw} / 5 <small style="color:#64748B">(${p.pol==='INVERSA'?'Inv':'Dir'})</small></td><td>${st}</td><td>${note}</td></tr>`;
-  });
-  document.getElementById("flagsBody").innerHTML = rowsHtml;
+  const keys = ["P27","P28","P29","P34","P36","P40","P41","P43","P44","P45","P46","P47"];
+  document.getElementById("flagsBody").innerHTML = keys.map(qid => {
+    const p = PREGUNTAS.find(x=>x.id===qid), raw = RESP[qid], eff = p.pol==="INVERSA"?(6-raw):raw;
+    const st = eff<=2?'<span class="badge b-red">Alerta Roja</span>':(eff===3?'<span class="badge b-amber">Aclarar</span>':'<span class="badge b-green">Óptimo</span>');
+    const nt = eff<=2?(p.pol==="INVERSA"?"Puntaje alto en ítem inverso: invade tu espacio PMO/IA.":"Respuesta desfavorable en punto crítico."):(eff===3?"Revisar matiz en reunión del martes 05/01.":"Alineado con tu liderazgo.");
+    return `<tr><td><strong>${p.id}</strong></td><td>${p.rasgo}</td><td>${raw}/5 <small style="color:#64748B">(${p.pol==='INVERSA'?'Inv':'Dir'})</small></td><td>${st}</td><td>${nt}</td></tr>`;
+  }).join("");
 
   const cm = COMMENTS[CUR_SCENARIO];
-  document.getElementById("qualComments").innerHTML = `
-    <p style="margin-bottom:6px;"><strong>1. Origen del contacto:</strong> ${cm.cOrigen}</p>
-    <p style="margin-bottom:6px;"><strong>2. Piloto estrella BESS/Chile:</strong> ${cm.cBess}</p>
-    <p style="margin-bottom:6px;"><strong>3. Uso actual de IA y necesidad:</strong> ${cm.cIa}</p>
-    <p><strong>4. Comentario final / Café:</strong> ${cm.cFinal}</p>
-  `;
+  document.getElementById("qualComments").innerHTML = `<p><strong>1. Origen:</strong> ${cm.cOrigen}</p><p style="margin-top:5px;"><strong>2. Piloto BESS:</strong> ${cm.cBess}</p><p style="margin-top:5px;"><strong>3. IA actual:</strong> ${cm.cIa}</p><p style="margin-top:5px;"><strong>4. Cierre:</strong> ${cm.cFinal}</p>`;
 }
 
 function renderSurvey() {
@@ -598,78 +596,43 @@ function renderSurvey() {
     pill.onclick = () => { STEP = idx; renderSurvey(); };
     wrap.appendChild(pill);
   });
-
   const sec = SECCIONES[STEP];
   document.getElementById("secTitle").textContent = sec.titulo;
   document.getElementById("secSub").textContent = sec.subtitulo;
+  document.getElementById("surveyHint").innerHTML = ROLE === "ADMIN"
+    ? "💡 <strong>Modo Admin:</strong> Modifica cualquier escala 1–5 y vuelve al Dashboard para ver el recálculo en tiempo real."
+    : "🔒 <strong>Vista Invitado:</strong> Así ve exactamente el cuestionario tu contraparte (sin etiquetas internas ni puntajes).";
+
   const qs = PREGUNTAS.filter(q => q.sec === sec.id);
-  const labels = ["Muy bajo", "Bajo", "Intermedio", "Alto", "Muy alto"];
-  const list = document.getElementById("qList");
-  list.innerHTML = "";
-
-  qs.forEach(q => {
+  const labels = ["Muy bajo","Bajo","Intermedio","Alto","Muy alto"];
+  document.getElementById("qList").innerHTML = qs.map(q => {
     const cur = RESP[q.id];
-    const div = document.createElement("div");
-    div.className = "q-item";
     let btns = "";
-    for (let v = 1; v <= 5; v++) {
-      btns += `<div class="scale-btn ${cur === v ? 'selected' : ''}" onclick="setResp('${q.id}', ${v})">
-        <div class="scale-num">${v}</div><div class="scale-lbl">${labels[v-1]}</div>
-      </div>`;
-    }
-    div.innerHTML = `
-      <div class="q-top">
-        <span class="q-num">${q.id}</span>
-        <span class="q-dim-tag">${q.dim} · ${q.pol}</span>
-        <div class="q-text">${q.texto}</div>
-      </div>
-      <div class="scale-row">${btns}</div>
-      <div class="scale-anchors"><span>${q.e1}</span><span>${q.e3}</span><span>${q.e5}</span></div>
-    `;
-    list.appendChild(div);
-  });
+    for (let v=1; v<=5; v++) btns += `<div class="scale-btn ${cur===v?'selected':''}" onclick="setResp('${q.id}',${v})"><div class="scale-num">${v}</div><div class="scale-lbl">${labels[v-1]}</div></div>`;
+    const tag = ROLE === "ADMIN" ? `<span class="q-dim-tag">${q.dim} · ${q.pol}</span>` : "";
+    return `<div class="q-item"><div class="q-top"><span class="q-num">${q.id}</span>${tag}<div class="q-text">${q.texto}</div></div><div class="scale-row">${btns}</div><div class="scale-anchors"><span>${q.e1}</span><span>${q.e3}</span><span>${q.e5}</span></div></div>`;
+  }).join("");
 
+  const isLast = STEP === SECCIONES.length - 1;
   document.getElementById("btnPrev").style.visibility = STEP === 0 ? "hidden" : "visible";
-  document.getElementById("btnNext").style.visibility = STEP === SECCIONES.length - 1 ? "hidden" : "visible";
-  document.getElementById("secInd").textContent = "Sección " + (STEP + 1) + " de " + SECCIONES.length + " (50/50 escalas activas)";
+  document.getElementById("btnNext").style.display = isLast ? "none" : "inline-flex";
+  document.getElementById("btnGuestSubmit").style.display = (isLast && ROLE === "GUEST") ? "inline-flex" : "none";
+  document.getElementById("secInd").textContent = "Sección " + (STEP + 1) + " de " + SECCIONES.length;
 }
 
-function setResp(qid, val) {
-  RESP[qid] = val;
-  renderSurvey();
-}
-
+function setResp(qid, val) { RESP[qid] = val; renderSurvey(); }
 function moveStep(d) {
   const nx = STEP + d;
-  if (nx >= 0 && nx < SECCIONES.length) {
-    STEP = nx;
-    renderSurvey();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  if (nx >= 0 && nx < SECCIONES.length) { STEP = nx; renderSurvey(); window.scrollTo({top:0, behavior:"smooth"}); }
 }
 
 function exportCsv() {
-  const m = computeMetrics();
-  const cm = COMMENTS[CUR_SCENARIO];
+  const m = computeMetrics(), cm = COMMENTS[CUR_SCENARIO];
   const headers = ["Timestamp","Email","Nombre","Rol", ...PREGUNTAS.map(p=>p.id), "cOrigen","cBess","cIa","cFinal","T1","T2","T3","T4","T5","T6","ScoreGlobal","Veredicto"];
-  const vals = [
-    new Date().toISOString(), "demo@perfil-simulado.cl", "Perfil Simulado (" + CUR_SCENARIO + ")", "INVITADO_DEMO",
-    ...PREGUNTAS.map(p=>RESP[p.id]),
-    cm.cOrigen, cm.cBess, cm.cIa, cm.cFinal,
-    m.scores.T1_TECNICO_MIN, m.scores.T2_BRECHA_PMO, m.scores.T3_BRECHA_IA,
-    m.scores.T4_PERSONALIDAD, m.scores.T5_INTEGRIDAD, m.scores.T6_ALINEACION,
-    m.globalScore, m.vTitle
-  ].map(x => '"' + String(x).replace(/"/g, '""') + '"');
-
-  const blob = new Blob([headers.join(",") + "\n" + vals.join(",")], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "sync_encuesta_demo_" + CUR_SCENARIO + ".csv";
-  a.click();
+  const vals = [new Date().toISOString(),"invitado@demo.cl","Socio Evaluado (Demo)","INVITADO_DEMO",...PREGUNTAS.map(p=>RESP[p.id]),cm.cOrigen,cm.cBess,cm.cIa,cm.cFinal,m.scores.T1_TECNICO_MIN,m.scores.T2_BRECHA_PMO,m.scores.T3_BRECHA_IA,m.scores.T4_PERSONALIDAD,m.scores.T5_INTEGRIDAD,m.scores.T6_ALINEACION,m.globalScore,m.vTitle].map(x=>'"'+String(x).replace(/"/g,'""')+'"');
+  const blob = new Blob([headers.join(",")+"\n"+vals.join(",")], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sync_encuesta_demo_"+CUR_SCENARIO+".csv"; a.click();
 }
-
-renderDashboard();
 </script>
 </body>
 </html>
